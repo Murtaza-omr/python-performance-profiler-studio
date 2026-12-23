@@ -1,6 +1,6 @@
 # استوديو أداء بايثون والبروفايلر | Python Performance Profiler Studio
 
-**المبرمج مرتضى / Programmer Mortada**
+**المطور مرتضى / Developer Mortada**
 
 🔗 المعاينة الحية | Live preview: https://murtaza-omr.github.io/python-performance-profiler-studio/
 📦 المستودع | Repository: https://github.com/Murtaza-omr/python-performance-profiler-studio
@@ -59,4 +59,4 @@ A real Python performance studio that analyzes actual `cProfile` output — in t
 - Instagram: [@hd34](https://instagram.com/hd34)
 - Phone: [+17633422732](tel:+17633422732) · [+447576061496](tel:+447576061496)
 
-**المبرمج مرتضى / Programmer Mortada**
+**المطور مرتضى / Developer Mortada**

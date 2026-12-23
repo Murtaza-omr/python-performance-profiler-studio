@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>استوديو أداء بايثون والبروفايلر | Python Performance Profiler Studio — المبرمج مرتضى</title>
-<meta name="description" content="Analyze real cProfile output in your browser: hotspots, self vs cumulative time, before/after regression compare, and a stdlib Python CLI. By Programmer Mortada.">
+<title>استوديو أداء بايثون والبروفايلر | Python Performance Profiler Studio — المطور مرتضى</title>
+<meta name="description" content="Analyze real cProfile output in your browser: hotspots, self vs cumulative time, before/after regression compare, and a stdlib Python CLI. By Developer Mortada.">
 <style>
 :root{--bg:#070b16;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--line:rgba(255,255,255,.13);--tx:#eef2ff;--mut:#9aa7c7;--acc:#22d3ee;--acc2:#a78bfa;--grn:#34d399;--amb:#fbbf24;--red:#fb7185;--r:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -244,7 +244,7 @@ const SAMPLE=`         124221 function calls (66733 primitive calls) in 0.079 se
         3    0.001    0.000    0.001    0.000 {built-in method builtins.sum}`;
 
 const T={
-ar:{title:"استوديو أداء بايثون والبروفايلر",subtitle:"حلّل مخرجات cProfile الحقيقية، اكتشف النقاط الساخنة، وقارن قبل/بعد — من المبرمج مرتضى",
+ar:{title:"استوديو أداء بايثون والبروفايلر",subtitle:"حلّل مخرجات cProfile الحقيقية، اكتشف النقاط الساخنة، وقارن قبل/بعد — من المطور مرتضى",
 heroT:"وين يضيع وقت برنامجك؟ الأرقام تجاوب، مو التخمين ⚡",
 heroP:"الصق مخرجات python -m cProfile أو JSON من أداة profiler_studio.py المرافقة. الاستوديو يحسب فعلياً: الوقت الذاتي والتراكمي لكل دالة، تركيز النقاط الساخنة، نسبة كودك مقابل المكتبة القياسية، عمق الاستدعاء الذاتي، ودرجة صحة أداء بخصومات معلنة — ثم يقارن بروفايلين لكشف أي تراجع بعد تعديلك. كل التحليل محلي على جهازك، لا يُرفع شيء لأي خادم.",
 chip1:"نقاط ساخنة حقيقية",chip2:"مقارنة قبل/بعد",chip3:"تحليل محلي 100%",
@@ -264,7 +264,7 @@ sCum:"الوقت التراكمي",sSelf:"الوقت الذاتي",sCalls:"عد�
 thFn:"الدالة",thCat:"التصنيف",thCalls:"ncalls",thSelf:"tottime",thCum:"cumtime",thShare:"الحصة %",thPer:"لكل استدعاء",
 parsed:(n,t)=>`✅ قُرئت ${n} دالة فعلياً من بروفايلك — الوقت الكلي ${t}.`,
 parseErr:"❌ لم أجد صفوف cProfile صالحة. تأكد أن الناتج من python3 -m cProfile وفيه أعمدة ncalls/tottime/cumtime، أو JSON من profiler_studio.py.",
-foot:"للتواصل",madeBy:"المبرمج مرتضى / Programmer Mortada — مشروع حقيقي من برنامج 10 مشاريع يومياً",
+foot:"للتواصل",madeBy:"المطور مرتضى / Developer Mortada — مشروع حقيقي من برنامج 10 مشاريع يومياً",
 scoreOf:"/ 100",noDeduct:"لا خصومات — توزيع الوقت صحي ولا نقطة ساخنة مهيمنة.",
 dHot:s=>`أسخن دالة ذاتياً تأكل ${s}% من الوقت`,dTop5:s=>`أعلى 5 دوال ذاتياً تركّز ${s}% من الوقت`,
 dRec:s=>`استدعاء ذاتي عميق (نسبة استدعاءات/أولية ${s})`,dIo:s=>`انتظار إدخال/إخراج ${s}% — غالباً خمول لا حساب`,
@@ -283,16 +283,16 @@ copied:"📋 نُسخ!",copy:"نسخ",logStart:"الاستوديو جاهز — 
 logExport:f=>`صُدّر ${f}`,logCmp:"اكتملت مقارنة قبل/بعد.",logClear:"مُسحت البيانات.",
 sabHello:"أهلاً! أنا صابونة AI 🔴 اسألني عن هذا الاستوديو، أو عن أسخن دالة في بروفايلك الحالي، أو كيف تشغّل cProfile.",
 sabAsk:"اسأل صابونة…",q1:"ما هذا المشروع؟",q2:"كيف أستخدمه؟",q3:"ما أسخن دالة عندي؟",q4:"كيف أكشف تراجع الأداء؟",
-sabWhat:"هذا استوديو أداء بايثون من المبرمج مرتضى: يقرأ مخرجات cProfile الحقيقية ويحسب النقاط الساخنة (tottime/cumtime)، تركيز الوقت، حصة كودك مقابل المكتبة، ودرجة صحة بخصومات معلنة، ويقارن بروفايلين لكشف التراجع. التحليل كله محلي على جهازك.",
+sabWhat:"هذا استوديو أداء بايثون من المطور مرتضى: يقرأ مخرجات cProfile الحقيقية ويحسب النقاط الساخنة (tottime/cumtime)، تركيز الوقت، حصة كودك مقابل المكتبة، ودرجة صحة بخصومات معلنة، ويقارن بروفايلين لكشف التراجع. التحليل كله محلي على جهازك.",
 sabHow:"١) شغّل python3 -m cProfile -s cumulative script.py ٢) الصق الناتج في صندوق الإدخال أو ارفع ملفاً ٣) اضغط «حلّل» ٤) رتّب وفلتر الجدول واقرأ التوصيات. أو استخدم profiler_studio.py run script.py --json out.json وارفع الـJSON.",
 sabHotNone:"لا بروفايل محللاً بعد — الصق مخرجات cProfile أو حمّل النموذج الحقيقي وسأخبرك بأسخن دالة من أرقامك الفعلية.",
 sabCmp:"حلّل بروفايل «قبل» في الأعلى، ثم الصق بروفايل «بعد» في قسم المقارنة واضغط «قارن الآن». أي دالة تزيد أكثر من 10% و1ms تُعلَّم تراجعاً أحمر، والتحسينات بالأخضر.",
 sabScore:"درجة الصحة تبدأ من 100 وتُخصم بشفافية: هيمنة أسخن دالة، تركيز أعلى 5، عمق الاستدعاء الذاتي، حصة انتظار الإدخال/الإخراج، وهيمنة المكتبة القياسية. كل خصم مكتوب بجانب العداد.",
 sabCli:"الأداة المرافقة profiler_studio.py (مكتبة قياسية فقط): demo للتجربة، run script.py لبروفايل سكربتك، analyze profile.txt للتحليل، compare before.txt after.txt للمقارنة، و--json للتصدير إلى هذا الاستوديو.",
 sabDash:"لوحة التحكم في الأعلى محسوبة من بروفايلك: الوقت الكلي، عدد الدوال والاستدعاءات، حصة أسخن دالة ذاتياً، تركيز أعلى 5، أعمق استدعاء ذاتي، وحصة كودك من الوقت الذاتي.",
-sabContact:"للتواصل مع المبرمج مرتضى: إنستغرام @hd34، هاتف ‎+17633422732‎ و‎+447576061496‎.",
+sabContact:"للتواصل مع المطور مرتضى: إنستغرام @hd34، هاتف ‎+17633422732‎ و‎+447576061496‎.",
 sabFail:"خدمة صابونة العامة غير متاحة حالياً — لكن أسئلة المشروع وبيانات بروفايلك أجيب عنها محلياً فوراً. جرّب الأسئلة المقترحة.",parsedSample:(n,t)=>`🧪 نموذج حقيقي ملتقط (أعلى الصفوف فقط): ${n} دالة مدرجة — الوقت الكلي في الترويسة ${t}. الصق بروفايلك لتحليل كامل.`,showing:(a,b)=>`يُعرض ${a} من ${b} دالة مطابقة (البحث/الفلتر يصل للباقي، والتصدير يشمل كل المطابق).`,noMatch:"لا نتائج مطابقة للفلتر الحالي — خفّف الفلاتر أو امسح البحث.",needProfile:"حلّل بروفايلاً أولاً ثم صدّر.",copyFail:"تعذّر النسخ التلقائي — حدّد النص وانسخه يدوياً.",fileErr:"تعذّرت قراءة الملف.",fileBig:"الملف كبير جداً (الحد 5MB) — الصق أعلى الصفوف أو استخدم JSON الأداة.",afterPh:"الصق بروفايل «بعد» هنا…",zeroSelf:"كل أوقات tottime صفرية (تقريب cProfile) — لا توزيع ذاتي يُرسم.",scatterNote:(a,b)=>`تُعرض ${a} نقطة من ${b} دالة (الأعلى تراكمياً؛ الصفرية الوقت مستبعدة).`,cmpShowing:(a,b)=>`يُعرض ${a} من ${b} دالة بأكبر فرق مطلق.`,cmpNoTotal:"لا ترويسة وقت كلي في أحد الطرفين — الفرق الكلي غير محسوب، فروق الدوال فقط."},
-en:{title:"Python Performance Profiler Studio",subtitle:"Analyze real cProfile output, find hotspots, compare before/after — by Programmer Mortada",
+en:{title:"Python Performance Profiler Studio",subtitle:"Analyze real cProfile output, find hotspots, compare before/after — by Developer Mortada",
 heroT:"Where does your program's time go? Numbers answer, not guesses ⚡",
 heroP:"Paste python -m cProfile output or JSON from the companion profiler_studio.py. The studio really computes: self vs cumulative time per function, hotspot concentration, your code vs stdlib share, recursion depth, and a transparent health score — then compares two profiles to catch regressions. All analysis is local; nothing is uploaded.",
 chip1:"Real hotspots",chip2:"Before/after compare",chip3:"100% local analysis",
@@ -312,7 +312,7 @@ sCum:"Cumulative time",sSelf:"Self time",sCalls:"Call count",sPer:"Cumulative / 
 thFn:"Function",thCat:"Category",thCalls:"ncalls",thSelf:"tottime",thCum:"cumtime",thShare:"Share %",thPer:"Per call",
 parsed:(n,t)=>`✅ Parsed ${n} real functions from your profile — total time ${t}.`,
 parseErr:"❌ No valid cProfile rows found. Make sure the output is from python3 -m cProfile with ncalls/tottime/cumtime columns, or JSON from profiler_studio.py.",
-foot:"Contact",madeBy:"Programmer Mortada / المبرمج مرتضى — a real project from the 10-projects-a-day program",
+foot:"Contact",madeBy:"Developer Mortada / المطور مرتضى — a real project from the 10-projects-a-day program",
 scoreOf:"/ 100",noDeduct:"No deductions — time is well spread, no dominant hotspot.",
 dHot:s=>`Hottest self function eats ${s}% of time`,dTop5:s=>`Top 5 self functions concentrate ${s}% of time`,
 dRec:s=>`Deep recursion (calls/primitive ratio ${s})`,dIo:s=>`I/O wait ${s}% — mostly idle, not compute`,
@@ -331,14 +331,14 @@ copied:"📋 Copied!",copy:"Copy",logStart:"Studio ready — waiting for a real 
 logExport:f=>`Exported ${f}`,logCmp:"Before/after compare complete.",logClear:"Data cleared.",
 sabHello:"Hi! I'm Sabouna AI 🔴 Ask me about this studio, the hottest function in your current profile, or how to run cProfile.",
 sabAsk:"Ask Sabouna…",q1:"What is this project?",q2:"How do I use it?",q3:"What is my hottest function?",q4:"How do I catch regressions?",
-sabWhat:"This is Programmer Mortada's Python Performance Profiler Studio: it reads real cProfile output and computes hotspots (tottime/cumtime), time concentration, your-code vs stdlib share, and a transparent health score, and compares two profiles for regressions. All analysis is local.",
+sabWhat:"This is Developer Mortada's Python Performance Profiler Studio: it reads real cProfile output and computes hotspots (tottime/cumtime), time concentration, your-code vs stdlib share, and a transparent health score, and compares two profiles for regressions. All analysis is local.",
 sabHow:"1) Run python3 -m cProfile -s cumulative script.py 2) Paste the output or upload a file 3) Press Analyze 4) Sort/filter the table and read recommendations. Or use profiler_studio.py run script.py --json out.json and upload the JSON.",
 sabHotNone:"No profile analyzed yet — paste cProfile output or load the real sample and I'll name your hottest function from your actual numbers.",
 sabCmp:"Analyze the BEFORE profile above, paste the AFTER profile in the compare section, and press Compare now. Anything up over 10% and 1ms is flagged red; improvements are green.",
 sabScore:"The health score starts at 100 with transparent deductions: hottest-function dominance, top-5 concentration, recursion depth, I/O-wait share, and stdlib dominance. Every deduction is listed beside the gauge.",
 sabCli:"The companion profiler_studio.py (stdlib only): demo to try, run script.py to profile your script, analyze profile.txt, compare before.txt after.txt, and --json to export into this studio.",
 sabDash:"The dashboard on top is computed from your profile: total time, functions and calls, hottest self share, top-5 concentration, deepest recursion ratio, and your code's self-time share.",
-sabContact:"Contact Programmer Mortada: Instagram @hd34, phone +17633422732 and +447576061496.",
+sabContact:"Contact Developer Mortada: Instagram @hd34, phone +17633422732 and +447576061496.",
 sabFail:"Sabouna's general service is unavailable right now — but project and profile-data questions I answer locally instantly. Try the suggested questions.",parsedSample:(n,t)=>`🧪 Real captured sample (top rows only): ${n} listed functions — header total ${t}. Paste your own profile for a full analysis.`,showing:(a,b)=>`Showing ${a} of ${b} matching functions (search/filter reaches the rest; export includes all matches).`,noMatch:"No results match the current filter — relax filters or clear search.",needProfile:"Analyze a profile first, then export.",copyFail:"Automatic copy failed — select the text and copy manually.",fileErr:"Could not read the file.",fileBig:"File too large (5MB limit) — paste top rows or use the CLI JSON.",afterPh:"Paste the AFTER profile here…",zeroSelf:"All tottime values are zero (cProfile rounding) — no self-time distribution to draw.",scatterNote:(a,b)=>`Showing ${a} points of ${b} functions (top cumulative; zero-time excluded).`,cmpShowing:(a,b)=>`Showing ${a} of ${b} functions by largest absolute delta.`,cmpNoTotal:"No header total on one side — total delta not computed, per-function deltas only."}};
 const t=k=>T[lang][k];
 
@@ -585,12 +585,12 @@ function exportData(kind){
       ...rows.map(r=>[csvCell(r.function),csvCell(r.file),r.line??"",r.cat,r.ncalls,r.primitive,r.tottime,r.cumtime,s.total?(100*r.cumtime/s.total):0,r.percall].join(","))].join("\n");
     download("profile-report.csv",csv,"text/csv");
   }else if(kind==="json"){
-    download("profile-report.json",JSON.stringify({tool:"python-performance-profiler-studio",by:"Programmer Mortada",
+    download("profile-report.json",JSON.stringify({tool:"python-performance-profiler-studio",by:"Developer Mortada",
       header:profile.header,total_seconds:s.total,health:healthScore(s),
       filtered:rows.length!==s.rows.length,rows_shown:rows.length,rows_total:s.rows.length,rows},null,2),"application/json");
   }else{
     const shown=rows.slice(0,30);
-    const md=`# Python Performance Report — Programmer Mortada\n\nTotal: ${fmtS(s.total)} · Functions: ${s.rows.length} · Calls: ${fmtN(s.totalCalls)} · Health: ${healthScore(s).score}/100\nShowing ${shown.length} of ${rows.length} matching functions (filtered from ${s.rows.length}).\n\n| Function | ncalls | tottime | cumtime | share |\n|---|---:|---:|---:|---:|\n`+
+    const md=`# Python Performance Report — Developer Mortada\n\nTotal: ${fmtS(s.total)} · Functions: ${s.rows.length} · Calls: ${fmtN(s.totalCalls)} · Health: ${healthScore(s).score}/100\nShowing ${shown.length} of ${rows.length} matching functions (filtered from ${s.rows.length}).\n\n| Function | ncalls | tottime | cumtime | share |\n|---|---:|---:|---:|---:|\n`+
       shown.map(r=>`| \`${r.key.replace(/\|/g,"\\|").replace(/`/g,"'").replace(/</g,"&lt;")}\` | ${r.ncalls} | ${fmtS(r.tottime)} | ${fmtS(r.cumtime)} | ${s.total?(100*r.cumtime/s.total).toFixed(1):0}% |`).join("\n");
     download("profile-report.md",md,"text/markdown");
   }

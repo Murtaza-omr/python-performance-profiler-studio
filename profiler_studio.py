@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Python Performance Profiler Studio — CLI by Programmer Mortada / المبرمج مرتضى.
+"""Python Performance Profiler Studio — CLI by Developer Mortada / المطور مرتضى.
 
 Real profiling with the standard library only (cProfile + pstats):
   python3 profiler_studio.py demo [--json out.json]
@@ -149,7 +149,7 @@ def main(argv=None):
             return 1
         return rc
 
-    ap = argparse.ArgumentParser(description="Python Performance Profiler Studio — Programmer Mortada")
+    ap = argparse.ArgumentParser(description="Python Performance Profiler Studio — Developer Mortada")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("demo", "analyze", "compare"):
         p = sub.add_parser(name)
